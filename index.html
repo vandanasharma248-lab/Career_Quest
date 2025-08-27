@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Quest 4</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1c1f26, #2d3a50);
+      color: #f0f0f0;
+    }
+    header {
+      background: #111827;
+      padding: 20px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      color: #4ade80;
+    }
+    header p {
+      color: #9ca3af;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #1f2937;
+      padding: 10px;
+      gap: 20px;
+    }
+    nav a {
+      color: #e5e7eb;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #4ade80;
+    }
+    main {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 20px;
+    }
+    section {
+      background: #111827;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    section h2 {
+      color: #4ade80;
+    }
+    button {
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background: #4ade80;
+      color: #111827;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #22c55e;
+    }
+    input {
+      padding: 8px;
+      margin: 5px 0;
+      width: 100%;
+      border-radius: 5px;
+      border: 1px solid #333;
+    }
+    /* Skill Tree Styles */
+    .skill-tree {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 20px;
+    }
+    .skill-node {
+      background: #2563eb;
+      padding: 15px 20px;
+      border-radius: 50%;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      min-width: 80px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+      transition: transform 0.2s;
+    }
+    .skill-node:hover {
+      transform: scale(1.1);
+      background: #1d4ed8;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #1f2937;
+      color: #9ca3af;
+    }
+  </style>
+  <!-- VR Library -->
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Career Quest 4</h1>
+    <p>Play · Grow · Work · Win</p>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#profile">Profile</a>
+    <a href="#skills">Skill Tree</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#jobs">Jobs</a>
+    <a href="#vr">VR Fair</a>
+  </nav>
+
+  <main>
+    <!-- About -->
+    <section id="about">
+      <h2>About Career Quest 4</h2>
+      <p>
+        Career Quest 4 is a fun way to match your skills, achievements, and
+        personality with careers that fit you best. Build your profile, unlock
+        badges, and discover opportunities.
+      </p>
+    </section>
+
+    <!-- Profile -->
+    <section id="profile">
+      <h2>Create Your Profile</h2>
+      <form id="profileForm">
+        <label>Name:</label>
+        <input type="text" id="name" required>
+        <label>Age:</label>
+        <input type="number" id="age" required>
+        <label>Favorite Skill:</label>
+        <input type="text" id="favSkill" required>
+        <button type="button" onclick="saveProfile()">Save Profile</button>
+      </form>
+      <p id="profileResult"></p>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>Your Skill Tree</h2>
+      <button onclick="levelUp()">Level Up</button>
+      <p id="skillLevel">Current Skill Level: 0</p>
+      <form id="skillForm">
+        <label>Add a new skill:</label>
+        <input type="text" id="newSkill">
+        <button type="button" onclick="addSkill()">Add Skill</button>
+      </form>
+      <div class="skill-tree" id="skillTree"></div>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz">
+      <h2>Career Quiz</h2>
+      <form id="careerQuiz">
+        <div>
+          <p>1. Which activity do you enjoy most?</p>
+          <label><input type="radio" name="q1" value="tech"> Coding / problem-solving</label><br>
+          <label><input type="radio" name="q1" value="creative"> Designing or drawing</label><br>
+          <label><input type="radio" name="q1" value="social"> Helping or teaching others</label>
+        </div>
+        <div>
+          <p>2. What describes you best?</p>
+          <label><input type="radio" name="q2" value="tech"> Logical and analytical</label><br>
+          <label><input type="radio" name="q2" value="creative"> Artistic and imaginative</label><br>
+          <label><input type="radio" name="q2" value="social"> Outgoing and friendly</label>
+        </div>
+        <button type="button" onclick="checkQuiz()">Get Recommendation</button>
+      </form>
+      <p id="quizResult"></p>
+    </section>
+
+    <!-- Jobs -->
+    <section id="jobs">
+      <h2>Job Suggestions</h2>
+      <p id="jobText">Take the skill quiz to see your job matches.</p>
+      <button onclick="suggestJob()">Find My Career</button>
+    </section>
+
+    <!-- VR Job Fair -->
+    <section id="vr">
+      <h2>Virtual Career Fair (VR)</h2>
+      <p>Step into a 3D world and explore companies waiting to recruit you!</p>
+
+      <a-scene style="height:500px; width:100%;">
+        <!-- Sky -->
+        <a-sky color="#1e293b"></a-sky>
+
+        <!-- Ground -->
+        <a-plane position="0 0 -4" rotation="-90 0 0" width="30" height="30" color="#4ade80"></a-plane>
+
+        <!-- Booth 1: Tech -->
+        <a-box position="-4 1 -6" depth="1" height="2" width="3" color="#3b82f6"></a-box>
+        <a-text value="Tech Company\nSoftware Jobs" color="white" position="-4 2.6 -6" align="center"></a-text>
+
+        <!-- Booth 2: Design -->
+        <a-box position="0 1 -6" depth="1" height="2" width="3" color="#f97316"></a-box>
+        <a-text value="Design Studio\nCreative Roles" color="white" position="0 2.6 -6" align="center"></a-text>
+
+        <!-- Booth 3: Education -->
+        <a-box position="4 1 -6" depth="1" height="2" width="3" color="#e11d48"></a-box>
+        <a-text value="Education Hub\nTeaching Careers" color="white" position="4 2.6 -6" align="center"></a-text>
+
+        <!-- Camera (controls) -->
+        <a-entity camera look-controls wasd-controls position="0 1.6 0"></a-entity>
+      </a-scene>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Career Quest 4. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Profile
+    function saveProfile() {
+      const name = document.getElementById("name").value;
+      const age = document.getElementById("age").value;
+      const favSkill = document.getElementById("favSkill").value;
+      if (name && age && favSkill) {
+        document.getElementById("profileResult").innerText =
+          `Welcome, ${name}! Age: ${age}. Favorite Skill: ${favSkill}.`;
+        addSkillNode(favSkill);
+      } else {
+        document.getElementById("profileResult").innerText =
+          "Please fill in all fields!";
+      }
+    }
+
+    // Skill Tree
+    let skillLevel = 0;
+    function levelUp() {
+      skillLevel++;
+      document.getElementById("skillLevel").innerText =
+        "Current Skill Level: " + skillLevel;
+    }
+    function addSkill() {
+      const skillInput = document.getElementById("newSkill");
+      const skill = skillInput.value;
+      if (skill) {
+        addSkillNode(skill);
+        skillInput.value = "";
+      }
+    }
+    function addSkillNode(skill) {
+      const div = document.createElement("div");
+      div.classList.add("skill-node");
+      div.innerText = skill;
+      document.getElementById("skillTree").appendChild(div);
+    }
+
+    // Quiz
+    function checkQuiz() {
+      const q1 = document.querySelector('input[name="q1"]:checked');
+      const q2 = document.querySelector('input[name="q2"]:checked');
+      let result = "";
+
+      if (!q1 || !q2) {
+        result = "Please answer all questions!";
+      } else {
+        const answers = [q1.value, q2.value];
+        const tech = answers.filter(a => a === "tech").length;
+        const creative = answers.filter(a => a === "creative").length;
+        const social = answers.filter(a => a === "social").length;
+
+        if (tech >= 2) result = "You might enjoy Software Development or Data Analysis!";
+        else if (creative >= 2) result = "You could shine as a UX Designer, Artist, or Content Creator!";
+        else if (social >= 2) result = "You’d thrive as a Teacher, Mentor, or HR Specialist!";
+        else result = "You have a balanced set of talents—explore different career paths!";
+      }
+
+      document.getElementById("quizResult").innerText = result;
+    }
+
+    // Random Job
+    function suggestJob() {
+      const jobs = [
+        "UX Designer",
+        "Software Developer",
+        "Data Analyst",
+        "Marketing Specialist",
+        "Teacher / Mentor",
+      ];
+      const job = jobs[Math.floor(Math.random() * jobs.length)];
+      document.getElementById("jobText").innerText =
+        "Suggested Career: " + job;
+    }
+  </script>
+</body>
+</html>
+
